@@ -164,6 +164,29 @@ function setupAnnouncementsEntrance() {
   });
 }
 
+function setupGallerySectionFilter() {
+  const items = qsa("[data-gallery-item]");
+  const filters = qsa("[data-gallery-filter]");
+  if (!items.length || !filters.length) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const requested = (params.get("section") || "all").toLowerCase();
+
+  const apply = (section) => {
+    items.forEach((item) => {
+      const itemSection = (item.getAttribute("data-section") || "all").toLowerCase();
+      const show = section === "all" || itemSection === section;
+      item.style.display = show ? "" : "none";
+    });
+    filters.forEach((f) => {
+      f.classList.toggle("is-active", (f.getAttribute("data-gallery-filter") || "").toLowerCase() === section);
+    });
+  };
+
+  const allowed = new Set(filters.map((f) => (f.getAttribute("data-gallery-filter") || "").toLowerCase()));
+  apply(allowed.has(requested) ? requested : "all");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setAriaCurrent();
   setupMobileNav();
@@ -173,5 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupGalleryLightbox();
   setupPageLoader();
   setupAnnouncementsEntrance();
+  setupGallerySectionFilter();
 });
 

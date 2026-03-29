@@ -1,12 +1,13 @@
 /* Vidya Public School - Modern responsive theme */
 
 :root{
-  --bg: #f7fbff;
+  --bg: #f3f8ff;
   --surface: #ffffff;
   --text: #0f1b2d;
   --muted: #5b6b86;
   --primary: #1e66f5;
   --primary-2: #0ea5e9;
+  --primary-3: #7c3aed;
   --ring: rgba(30,102,245,.25);
   --border: rgba(15,27,45,.10);
   --shadow: 0 12px 30px rgba(15,27,45,.10);
@@ -23,8 +24,9 @@ body{
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
   color:var(--text);
   background:
-    radial-gradient(1200px 700px at 10% -5%, rgba(14,165,233,.14), transparent 55%),
-    radial-gradient(900px 600px at 100% 10%, rgba(30,102,245,.12), transparent 50%),
+    radial-gradient(1200px 700px at 10% -5%, rgba(14,165,233,.18), transparent 55%),
+    radial-gradient(900px 600px at 100% 10%, rgba(30,102,245,.15), transparent 50%),
+    radial-gradient(900px 500px at 50% 120%, rgba(124,58,237,.10), transparent 50%),
     var(--bg);
   line-height:1.55;
 }
@@ -70,7 +72,7 @@ button{ font:inherit; }
   padding:.85rem 1.05rem;
   border-radius:999px;
   border:1px solid transparent;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  background: linear-gradient(135deg, var(--primary), var(--primary-2), var(--primary-3));
   color:#fff;
   font-weight:700;
   box-shadow: 0 10px 24px rgba(30,102,245,.28);
@@ -89,7 +91,8 @@ button{ font:inherit; }
 .btn--ghost:hover{ box-shadow: var(--shadow-sm); }
 
 .card{
-  background: var(--surface);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.86));
   border:1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
@@ -276,8 +279,9 @@ button{ font:inherit; }
   border: 1px solid rgba(255,255,255,.35);
   box-shadow: var(--shadow);
   background:
+    linear-gradient(120deg, rgba(14,165,233,.38), rgba(30,102,245,.28), rgba(124,58,237,.24)),
     linear-gradient(180deg, rgba(15,27,45,.52), rgba(15,27,45,.45)),
-    url("../images/hero.jpg");
+    url("../images/hero/hero-main.jpeg");
   background-size: cover;
   background-position: center;
 }
@@ -392,16 +396,87 @@ button{ font:inherit; }
   left:.75rem; bottom:.7rem;
   color:#fff;
   font-weight:800;
-  opacity:0;
-  transform: translateY(6px);
+  opacity:1;
+  transform: translateY(0);
   transition: opacity .25s ease, transform .25s ease;
   z-index:1;
   text-shadow: 0 8px 30px rgba(0,0,0,.4);
+  padding:.24rem .5rem;
+  border-radius:999px;
+  background: rgba(15,27,45,.42);
+  border:1px solid rgba(255,255,255,.22);
+}
+.gallery-item .gallery-item__meta{
+  position:absolute;
+  right:.75rem;
+  bottom:.65rem;
+  z-index:1;
+  color:#fff;
+  font-size:.76rem;
+  font-weight:700;
+  padding:.24rem .5rem;
+  border-radius:999px;
+  background: rgba(15,27,45,.45);
+  border:1px solid rgba(255,255,255,.25);
+  opacity:1;
+  transform: translateY(0);
+  transition: opacity .25s ease, transform .25s ease;
 }
 .gallery-item:hover{ transform: translateY(-2px); box-shadow: var(--shadow); }
 .gallery-item:hover img{ transform: scale(1.08); }
 .gallery-item:hover::after{ opacity:1; }
 .gallery-item:hover .gallery-item__label{ opacity:1; transform: translateY(0); }
+.gallery-item:hover .gallery-item__meta{ opacity:1; transform: translateY(0); }
+
+.gallery-filters{
+  display:flex;
+  gap:.55rem;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+}
+.gallery-filter{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  padding:.52rem .78rem;
+  border-radius:999px;
+  border:1px solid rgba(15,27,45,.12);
+  background: rgba(255,255,255,.75);
+  font-weight:700;
+  color: var(--muted);
+  transition: all .18s ease;
+}
+.gallery-filter:hover{
+  color:#174bba;
+  border-color: rgba(30,102,245,.3);
+}
+.gallery-filter.is-active{
+  background: linear-gradient(135deg, rgba(30,102,245,.12), rgba(14,165,233,.12));
+  color:#174bba;
+  border-color: rgba(30,102,245,.35);
+}
+
+.event-card{
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.event-card__head{
+  padding: .9rem 1rem;
+  background: linear-gradient(135deg, rgba(30,102,245,.12), rgba(14,165,233,.12), rgba(124,58,237,.10));
+  border-bottom: 1px solid var(--border);
+}
+.event-card__head strong{
+  font-size:1.02rem;
+  letter-spacing:-.01em;
+}
+.event-card__head span{
+  display:block;
+  color: var(--muted);
+  font-weight:700;
+  margin-top:.2rem;
+  font-size:.9rem;
+}
+.event-card__body{ padding: 1rem; }
 
 /* Lightbox */
 .lightbox{
